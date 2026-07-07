@@ -1,0 +1,4 @@
+node_modules/
+*.log
+awi-guard-report.local.md
+
