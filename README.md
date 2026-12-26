@@ -27,7 +27,7 @@ The demo currently includes:
 ## Run It Locally
 
 ```bash
-npx @jin0/agentic-workflow-guard@0.2.0 scan demo-workflows --format markdown --fail-on never
+npx @jin0/agentic-workflow-guard scan demo-workflows --format markdown --fail-on never
 ```
 
 On Windows PowerShell, use `npx.cmd` if script execution policy blocks `npx.ps1`.
@@ -35,7 +35,7 @@ On Windows PowerShell, use `npx.cmd` if script execution policy blocks `npx.ps1`
 To save a report:
 
 ```bash
-npx @jin0/agentic-workflow-guard@0.2.0 scan demo-workflows --format markdown --fail-on never --output awi-guard-report.local.md
+npx @jin0/agentic-workflow-guard scan demo-workflows --format markdown --fail-on never --output awi-guard-report.local.md
 ```
 
 ## Expected Result
@@ -63,9 +63,9 @@ current demo fixtures.
 This repository includes a real workflow at
 `.github/workflows/agentic-workflow-guard.yml`.
 
-That workflow scans only the synthetic examples in `demo-workflows/` and uploads
-the Markdown report as an artifact. It uses `fail-on: never` so the demo stays
-advisory and easy to inspect.
+That workflow runs the v0.2.2 Action on `demo-workflows/`, compares its output
+with [expected-report.md](expected-report.md), and uploads the report as an artifact.
+It fails if the three fixtures or the saved report drift, not on finding severity.
 
 ## Use In Your Own Repository
 
@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.0
-      - uses: jinyounghub/agentic-workflow-guard@v0.2.0
+      - uses: jinyounghub/agentic-workflow-guard@v0.2.2
         with:
           paths: .github/workflows
           fail-on: never
