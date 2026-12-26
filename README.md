@@ -40,7 +40,9 @@ npx @jin0/agentic-workflow-guard scan demo-workflows --format markdown --fail-on
 
 ## Expected Result
 
-The current demo should produce 8 findings:
+The v0.3.0 Action should scan 3 workflows, show 5 items to review and list
+3 inventory entries. Older npm versions show the same 8 findings in one table.
+The active severity totals include inventory:
 
 | Severity | Count |
 | --- | ---: |
@@ -63,7 +65,7 @@ current demo fixtures.
 This repository includes a real workflow at
 `.github/workflows/agentic-workflow-guard.yml`.
 
-That workflow runs the v0.2.2 Action on `demo-workflows/`, compares its output
+That workflow runs the v0.3.0 Action on `demo-workflows/`, compares its output
 with [expected-report.md](expected-report.md), and uploads the report as an artifact.
 It fails if the three fixtures or the saved report drift, not on finding severity.
 
@@ -87,7 +89,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.0
-      - uses: jinyounghub/agentic-workflow-guard@v0.2.2
+      - uses: jinyounghub/agentic-workflow-guard@v0.3.0
         with:
           paths: .github/workflows
           fail-on: never

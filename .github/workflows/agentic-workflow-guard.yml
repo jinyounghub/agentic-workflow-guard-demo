@@ -17,9 +17,10 @@ jobs:
 
       - name: Scan synthetic demo workflows
         id: awg
-        uses: jinyounghub/agentic-workflow-guard@v0.2.2
+        uses: jinyounghub/agentic-workflow-guard@v0.3.0
         with:
           paths: demo-workflows
+          require-files: true
           fail-on: never
           format: markdown
           output: awi-guard-report.md
